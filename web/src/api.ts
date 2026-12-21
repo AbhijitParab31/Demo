@@ -1,3 +1,7 @@
+// About this file:
+// send() calls fetch and turns any non-success answer into an error with the status code.
+// Each exported function is one API call.
+
 // Every call to the .NET API lives here. Components never call fetch themselves.
 import type { Task, TaskSummary } from './types';
 

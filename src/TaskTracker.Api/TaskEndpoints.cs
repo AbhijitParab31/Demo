@@ -1,3 +1,10 @@
+// About this file:
+// The HTTP layer: maps the routes under /api/tasks to TaskService methods, and nothing more.
+// - MapTaskEndpoints lists every route and the method that handles it.
+// - Each method returns TypedResults, which fixes the HTTP status and body type and keeps tests simple.
+// - Create checks the input: 400 ValidationProblem naming the missing fields,
+//   or 201 Created with the new task.
+
 using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace TaskTracker.Api;
