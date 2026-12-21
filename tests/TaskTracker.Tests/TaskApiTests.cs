@@ -1,0 +1,41 @@
+using System.Net;
+using System.Net.Http.Json;
+using Microsoft.AspNetCore.Mvc.Testing;
+using TaskTracker.Api;
+
+namespace TaskTracker.Tests;
+
+// The "copy this" test style: call the API in memory, check one behaviour per test.
+public sealed class TaskApiTests(WebApplicationFactory<Program> factory)
+    : IClassFixture<WebApplicationFactory<Program>>
+{
+    private readonly HttpClient _client = factory.CreateClient();
+
+    [Fact]
+    public async Task Get_tasks_returns_the_sample_tasks()
+    {
+        var tasks = await _client.GetFromJsonAsync<List<TaskView>>("/api/tasks");
+
+        Assert.NotNull(tasks);
+        Assert.Contains(tasks, t => t.Title == "Update onboarding guide");
+    }
+
+    [Fact]
+    public async Task Post_task_returns_201_with_the_new_task()
+    {
+        var response = await _client.PostAsJsonAsync("/api/tasks", new { title = "Write release notes", dueDate = "2026-12-31" });
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var task = await response.Content.ReadFromJsonAsync<TaskView>();
+        Assert.NotNull(task);
+        Assert.Equal("Write release notes", task.Title);
+    }
+
+    [Fact]
+    public async Task Post_task_without_title_returns_400()
+    {
+        var response = await _client.PostAsJsonAsync("/api/tasks", new { title = " ", dueDate = "2026-12-31" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+}

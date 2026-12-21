@@ -1,0 +1,37 @@
+// The "copy this" component: typed props, text only, a stable key, an empty state.
+import type { Task } from '../types';
+
+export function TaskList({ tasks }: { tasks: Task[] }) {
+  if (tasks.length === 0) {
+    return <p>No tasks yet.</p>;
+  }
+
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Task</th>
+          <th scope="col">Due</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tasks.map((task) => (
+          <tr key={task.id}>
+            <td>{task.title}</td>
+            <td>{task.dueDate}</td>
+            <td>
+              <StatusLabel task={task} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function StatusLabel({ task }: { task: Task }) {
+  if (task.done) return <span className="label done">Done</span>;
+  if (task.isOverdue) return <span className="label overdue">Overdue</span>;
+  return <span className="label open">Open</span>;
+}

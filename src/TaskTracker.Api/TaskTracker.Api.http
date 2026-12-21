@@ -1,0 +1,13 @@
+@api = http://localhost:5080
+
+### All tasks
+GET {{api}}/api/tasks
+
+### The three numbers at the top of the page
+GET {{api}}/api/tasks/summary
+
+### Add a task
+POST {{api}}/api/tasks
+Content-Type: application/json
+
+{ "title": "Write release notes", "dueDate": "2026-12-31" }
