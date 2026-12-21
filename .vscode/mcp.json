@@ -3,7 +3,7 @@
     "tasks": {
       "type": "stdio",
       "command": "dotnet",
-      "args": ["run", "--project", "${workspaceFolder}/src/TaskTracker.Mcp"]
+      "args": ["run", "--project", "${workspaceFolder}/src/TaskTracker.Mcp", "--property:OutDir=../../.run/mcp/"]
     },
     "microsoft-learn": {
       "type": "http",
