@@ -38,4 +38,21 @@ public sealed class TaskApiTests(WebApplicationFactory<Program> factory)
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Get_task_by_id_returns_the_task()
+    {
+        var task = await _client.GetFromJsonAsync<TaskView>("/api/tasks/3");
+
+        Assert.NotNull(task);
+        Assert.Equal("Update onboarding guide", task.Title);
+    }
+
+    [Fact]
+    public async Task Get_unknown_task_returns_404()
+    {
+        var response = await _client.GetAsync("/api/tasks/999");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
 }

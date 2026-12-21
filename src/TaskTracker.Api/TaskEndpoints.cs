@@ -10,6 +10,7 @@ public static class TaskEndpoints
         var tasks = app.MapGroup("/api/tasks").WithTags("Tasks");
         tasks.MapGet("/", GetAll);
         tasks.MapGet("/summary", GetSummary);
+        tasks.MapGet("/{id:int}", GetById);
         tasks.MapPost("/", Create);
         return app;
     }
@@ -19,6 +20,9 @@ public static class TaskEndpoints
 
     internal static Ok<TaskSummary> GetSummary(TaskService service) =>
         TypedResults.Ok(service.GetSummary());
+
+    internal static Results<Ok<TaskView>, NotFound> GetById(int id, TaskService service) =>
+        service.GetById(id) is { } task ? TypedResults.Ok(task) : TypedResults.NotFound();
 
     internal static Results<Created<TaskView>, ValidationProblem> Create(NewTask input, TaskService service)
     {

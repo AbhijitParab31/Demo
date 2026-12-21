@@ -33,6 +33,16 @@ public sealed class TaskService
         }
     }
 
+    /// <summary>Finds one task by its id. Returns null when there is none.</summary>
+    public TaskView? GetById(int id)
+    {
+        lock (_gate)
+        {
+            var task = _tasks.FirstOrDefault(t => t.Id == id);
+            return task is null ? null : ToView(task);
+        }
+    }
+
     public TaskView Add(string title, DateOnly dueDate)
     {
         lock (_gate)

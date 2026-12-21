@@ -3,6 +3,9 @@
 ### All tasks
 GET {{api}}/api/tasks
 
+### One task
+GET {{api}}/api/tasks/3
+
 ### The three numbers at the top of the page
 GET {{api}}/api/tasks/summary
 
