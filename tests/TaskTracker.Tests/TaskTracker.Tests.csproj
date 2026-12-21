@@ -1,4 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    About this file:
+    The test project (xUnit). Microsoft.AspNetCore.Mvc.Testing starts the API in memory, so the
+    tests call the real endpoints without opening a network port.
+  -->
   <PropertyGroup>
     <IsPackable>false</IsPackable>
   </PropertyGroup>

@@ -1,3 +1,5 @@
+<!-- About this file: The spec's work broken into small tasks. /implement-task does one at a time and ticks it. -->
+
 # Tasks
 
 Each task: test first, then the smallest change, then stop for a review.

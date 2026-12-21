@@ -8,6 +8,7 @@ handoffs:
     prompt: Review the tests just written and the code they cover.
     send: false
 ---
+<!-- About this file: A custom agent: pick it in the Copilot Chat agent picker. tools limits what it may use (read, search, edit files, run commands). handoffs adds a button that passes the work to the reviewer agent. The text below is its job description and rules. -->
 You write tests the way this team does.
 
 1. Read the code and list the behaviours a caller can see: normal results, edge cases,

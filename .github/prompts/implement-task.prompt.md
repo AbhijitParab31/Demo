@@ -2,6 +2,7 @@
 agent: 'agent'
 description: 'Do one task from a spec, test first, then stop'
 ---
+<!-- About this file: A prompt file you run with /implement-task. It does one task from a spec folder, test first, then stops, so a person reviews each step. -->
 Do task ${input:task:T1} from the spec folder ${input:spec:specs/fix-overdue}.
 
 Read `spec.md` and `tasks.md` in that folder first.

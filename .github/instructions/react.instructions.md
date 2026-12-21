@@ -1,6 +1,7 @@
 ---
 applyTo: 'web/**'
 ---
+<!-- About this file: Instructions for the React page only. The applyTo pattern above means Copilot uses them only for files under web/. -->
 # React rules
 - Function components only, TypeScript strict.
 - Every call to the API lives in `web/src/api.ts`. Components never call `fetch`.

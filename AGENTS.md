@@ -1,3 +1,5 @@
+<!-- About this file: How to build, test and run this repo, written for AI agents. Copilot and other AI tools read AGENTS.md. -->
+
 # AGENTS.md
 
 How to build, test and run this repository. Read by Copilot and other AI tools.

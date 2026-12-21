@@ -1,4 +1,11 @@
 <Project>
+  <!--
+    About this file:
+    Settings shared by every .NET project in this folder and below:
+    - TargetFramework net10.0: build for .NET 10.
+    - Nullable enable: the compiler warns when a value might be null.
+    - ImplicitUsings enable: common namespaces (System, System.Linq, ...) are imported automatically.
+  -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

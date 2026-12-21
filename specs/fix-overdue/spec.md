@@ -1,3 +1,5 @@
+<!-- About this file: A spec for a change to existing code (brownfield): what the code does today, what changes, and what must not change. /implement-task reads it. -->
+
 # Spec: a task due today is not overdue
 
 A change to existing code (brownfield), so it starts with what the code does today.
