@@ -1,3 +1,6 @@
+// About this file:
+// The three boxes at the top of the page: Total, Done and Overdue, from /api/tasks/summary.
+
 import type { TaskSummary } from '../types';
 
 export function SummaryBar({ summary }: { summary: TaskSummary }) {

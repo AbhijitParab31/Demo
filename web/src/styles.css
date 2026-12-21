@@ -1,3 +1,4 @@
+/* About this file: All the page's styles. Status labels: .open (blue), .overdue (red), .done (green). */
 body { font-family: system-ui, sans-serif; margin: 2rem; color: #1d2b36; background: #f4f6f8; }
 main { max-width: 760px; margin: 0 auto; }
 h1 { margin-bottom: 0.25rem; }

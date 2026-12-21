@@ -1,4 +1,10 @@
 <Solution>
+  <!--
+    About this file:
+    The solution file: lists the .NET projects, so one `dotnet build` or `dotnet test` covers them all.
+    src/TaskTracker.Api = the web API, tests/TaskTracker.Tests = its tests,
+    src/TaskTracker.Mcp = the MCP server (added in step 5).
+  -->
   <Project Path="src/TaskTracker.Api/TaskTracker.Api.csproj" />
   <Project Path="src/TaskTracker.Mcp/TaskTracker.Mcp.csproj" />
   <Project Path="tests/TaskTracker.Tests/TaskTracker.Tests.csproj" />

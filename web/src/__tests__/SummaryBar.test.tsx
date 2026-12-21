@@ -1,3 +1,6 @@
+// About this file:
+// Tests for SummaryBar: the three numbers are shown.
+
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { SummaryBar } from '../components/SummaryBar';
