@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="src/TaskTracker.Api/TaskTracker.Api.csproj" />
+  <Project Path="src/TaskTracker.Mcp/TaskTracker.Mcp.csproj" />
   <Project Path="tests/TaskTracker.Tests/TaskTracker.Tests.csproj" />
 </Solution>
