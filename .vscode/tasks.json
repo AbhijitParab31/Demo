@@ -15,7 +15,8 @@
     {
       "label": "Start the API",
       "type": "shell",
-      "command": "dotnet run --project src/TaskTracker.Api",
+      // The API runs from its own folder (.run/api), so tests can rebuild the code while it runs.
+      "command": "dotnet run --project src/TaskTracker.Api --property:OutDir=../../.run/api/",
       "isBackground": true,
       "problemMatcher": [],
       "presentation": { "panel": "dedicated" }
