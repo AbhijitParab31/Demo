@@ -1,6 +1,7 @@
 // The "copy this" test style: find things by role or text, one behaviour per test.
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { TaskList } from '../components/TaskList';
 import { tasks } from './fixtures';
 
@@ -22,5 +23,13 @@ describe('TaskList', () => {
   it('says so when there are no tasks', () => {
     render(<TaskList tasks={[]} />);
     expect(screen.getByText('No tasks yet.')).toBeInTheDocument();
+  });
+
+  it('reports the task to mark as done', async () => {
+    const onComplete = vi.fn();
+    render(<TaskList tasks={tasks} onComplete={onComplete} />);
+    const row = screen.getByText('Prepare sprint demo').closest('tr')!;
+    await userEvent.click(within(row).getByRole('button', { name: 'Mark done' }));
+    expect(onComplete).toHaveBeenCalledWith(1);
   });
 });

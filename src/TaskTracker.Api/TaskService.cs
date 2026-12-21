@@ -53,6 +53,22 @@ public sealed class TaskService
         }
     }
 
+    /// <summary>Marks a task as done. Returns null when there is no such task.</summary>
+    public TaskView? Complete(int id)
+    {
+        lock (_gate)
+        {
+            var index = _tasks.FindIndex(t => t.Id == id);
+            if (index < 0)
+            {
+                return null;
+            }
+
+            _tasks[index] = _tasks[index] with { Done = true };
+            return ToView(_tasks[index]);
+        }
+    }
+
     public TaskSummary GetSummary()
     {
         var all = GetAll();

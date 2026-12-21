@@ -1,7 +1,12 @@
 // The "copy this" component: typed props, text only, a stable key, an empty state.
 import type { Task } from '../types';
 
-export function TaskList({ tasks }: { tasks: Task[] }) {
+export interface TaskListProps {
+  tasks: Task[];
+  onComplete?: (id: number) => void;
+}
+
+export function TaskList({ tasks, onComplete }: TaskListProps) {
   if (tasks.length === 0) {
     return <p>No tasks yet.</p>;
   }
@@ -13,6 +18,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
           <th scope="col">Task</th>
           <th scope="col">Due</th>
           <th scope="col">Status</th>
+          {onComplete && <th scope="col">Action</th>}
         </tr>
       </thead>
       <tbody>
@@ -23,6 +29,11 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
             <td>
               <StatusLabel task={task} />
             </td>
+            {onComplete && (
+              <td>
+                {!task.done && <button onClick={() => onComplete(task.id)}>Mark done</button>}
+              </td>
+            )}
           </tr>
         ))}
       </tbody>

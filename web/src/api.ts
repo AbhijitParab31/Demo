@@ -19,3 +19,5 @@ export const addTask = (title: string, dueDate: string) =>
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ title, dueDate }),
   });
+
+export const completeTask = (id: number) => send<Task>(`/api/tasks/${id}/complete`, { method: 'POST' });

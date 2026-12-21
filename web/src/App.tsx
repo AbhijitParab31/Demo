@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { addTask, getSummary, getTasks } from './api';
+import { addTask, completeTask, getSummary, getTasks } from './api';
 import { AddTaskForm } from './components/AddTaskForm';
 import { SummaryBar } from './components/SummaryBar';
 import { TaskList } from './components/TaskList';
@@ -32,6 +32,11 @@ export function App() {
     await load();
   }
 
+  async function handleComplete(id: number) {
+    await completeTask(id);
+    await load();
+  }
+
   return (
     <main>
       <h1>Task tracker</h1>
@@ -47,7 +52,7 @@ export function App() {
         <>
           <SummaryBar summary={summary} />
           <AddTaskForm onAdd={handleAdd} />
-          <TaskList tasks={tasks} />
+          <TaskList tasks={tasks} onComplete={(id) => void handleComplete(id)} />
         </>
       )}
     </main>

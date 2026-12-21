@@ -55,4 +55,23 @@ public sealed class TaskApiTests(WebApplicationFactory<Program> factory)
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Complete_marks_the_task_done()
+    {
+        var response = await _client.PostAsync("/api/tasks/4/complete", null);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var task = await response.Content.ReadFromJsonAsync<TaskView>();
+        Assert.NotNull(task);
+        Assert.True(task.Done);
+    }
+
+    [Fact]
+    public async Task Complete_unknown_task_returns_404()
+    {
+        var response = await _client.PostAsync("/api/tasks/999/complete", null);
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
 }

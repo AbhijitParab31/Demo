@@ -6,6 +6,9 @@ GET {{api}}/api/tasks
 ### One task
 GET {{api}}/api/tasks/3
 
+### Mark a task as done
+POST {{api}}/api/tasks/4/complete
+
 ### The three numbers at the top of the page
 GET {{api}}/api/tasks/summary
 
