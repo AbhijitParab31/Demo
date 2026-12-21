@@ -404,4 +404,49 @@ Click the bin icon on the **Start the API** and **Start the web page** terminals
 | *Run all tests* fails with a "file is being used by another process" error | The `tasks` MCP server is running. Click **Stop** above `tasks` in `.vscode/mcp.json`, run the tests, then start it again. |
 | The `tasks` MCP server won't start | Stop it, run **Terminal > Run Task > Run all tests** to see build errors, then start it again. If it says the API is not running, start the app first. |
 
+
+## 6. Reuse the app for the next demo
+
+The steps are saved snapshots on GitHub, so Copilot's live edits never change them. The sample data lives in memory and its dates are worked out from **today**, so after a restart the bug shows again on any day.
+
+### Before every demo (2 minutes)
+
+1. **Stop anything still running.** Click the bin icon on the **Start the API** and **Start the web page** terminals. If `.vscode/mcp.json` shows **Running** above `tasks`, click **Stop**.
+2. **Throw away the last demo's edits.** Open **Source Control** (Ctrl+Shift+G), point at **Changes**, click the **Discard All Changes** arrow, and confirm. This also deletes files Copilot created.
+3. **Go back to step 1.** Click the branch name at the bottom-left and pick **step-1**.
+4. **Start a fresh chat.** In Copilot Chat, click **+** (New Chat), so the last demo's conversation isn't reused.
+5. **Start the app.** **Terminal > Run Task > Start demo (API + page)**. Expect **Overdue 3** on the page.
+
+The same reset from a Command Prompt in the project folder:
+
+```
+git reset --hard
+git clean -fd
+git checkout step-1
+```
+
+(`git clean -fd` keeps `web/node_modules`, so you don't need to install the packages again.)
+
+### If a step branch was changed by mistake
+
+This happens only if someone clicked **Commit** during a demo. Put that branch back to the GitHub version (example for step 3):
+
+```
+git fetch origin
+git checkout step-3
+git reset --hard origin/step-3
+```
+
+To put **every** step branch back at once, first switch to `main`, then:
+
+```
+git fetch origin
+for /L %i in (1,1,7) do git branch -f step-%i origin/step-%i
+```
+
+### Rules that keep the app reusable
+
+- During a demo, never click **Commit**, **Push** or **Sync Changes**. The hook in step 4 also stops agents from pushing.
+- On a new PC, start with section 2 (one-time setup). Nothing else needs to be copied.
+
 All data in this repository is made up. No secrets are stored anywhere in it.
