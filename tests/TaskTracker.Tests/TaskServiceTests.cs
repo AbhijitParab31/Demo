@@ -45,6 +45,12 @@ public sealed class TaskServiceTests
         Assert.Null(_service.GetById(999));
     }
 
-    // Reported by the agent, not fixed: a task due TODAY is marked overdue, so the page says
-    // Overdue 3 instead of 2. The fix is done spec-first in steps 6 and 7.
+    // Added for specs/fix-overdue, task T1. It failed until IsOverdue was fixed in task T2.
+    [Fact]
+    public void Task_due_today_is_not_overdue()
+    {
+        var task = new TaskItem(3, "Update onboarding guide", Today, Done: false);
+
+        Assert.False(_service.IsOverdue(task));
+    }
 }

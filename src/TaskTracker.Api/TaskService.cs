@@ -75,8 +75,8 @@ public sealed class TaskService
         return new TaskSummary(all.Count, all.Count(t => t.Done), all.Count(t => t.IsOverdue));
     }
 
-    /// <summary>A task is overdue when it is not done and its due date has passed.</summary>
-    public bool IsOverdue(TaskItem task) => !task.Done && task.DueDate <= Today();
+    /// <summary>A task is overdue when it is not done and its due date is before today.</summary>
+    public bool IsOverdue(TaskItem task) => !task.Done && task.DueDate < Today();
 
     private TaskView ToView(TaskItem task) =>
         new(task.Id, task.Title, task.DueDate, task.Done, IsOverdue(task));
