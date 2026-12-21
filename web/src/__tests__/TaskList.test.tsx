@@ -1,3 +1,6 @@
+// About this file:
+// Tests for TaskList: rows, status labels, the empty state (and the Mark done button from step 4).
+
 // The "copy this" test style: find things by role or text, one behaviour per test.
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';

@@ -1,3 +1,9 @@
+// About this file:
+// The page itself. It keeps the state (tasks, summary, error), loads both from the API with
+// load(), and passes the data to SummaryBar, AddTaskForm and TaskList.
+// After a task is added (or marked done, from step 4) it loads the data again.
+// If the API can't be reached, it shows an error with a 'Try again' button.
+
 import { useCallback, useEffect, useState } from 'react';
 import { addTask, getSummary, getTasks } from './api';
 import { AddTaskForm } from './components/AddTaskForm';
