@@ -2,6 +2,7 @@
 agent: 'ask'
 description: 'Explain how a request flows through the code'
 ---
+<!-- About this file: A prompt file you run with /explain-code. agent: 'ask' means it answers without changing any file. -->
 Explain how ${input:request:GET /api/tasks/summary} is handled in this repo.
 
 Answer in three parts:

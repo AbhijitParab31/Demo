@@ -1,3 +1,6 @@
+// About this file:
+// Tests for AddTaskForm: it sends the task and date, and asks for missing fields.
+
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';

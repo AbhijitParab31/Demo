@@ -1,3 +1,7 @@
+# About this file:
+# Files Git never saves: build output (bin, obj, .run), test results and the page's
+# installed packages (web/node_modules). They are recreated on each PC.
+
 bin/
 obj/
 .vs/

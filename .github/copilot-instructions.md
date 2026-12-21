@@ -1,3 +1,5 @@
+<!-- About this file: Repo-wide instructions. Copilot adds this text to every chat request in this repo. Keep it short: rules, plus pointers to example files to copy. -->
+
 # Copilot instructions: Task tracker demo
 
 A training app with made-up data. A .NET 10 minimal API in `src/TaskTracker.Api`

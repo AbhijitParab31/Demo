@@ -1,3 +1,7 @@
+// About this file:
+// The table of tasks. StatusLabel shows Done, Overdue or Open from the task's fields;
+// the API decides isOverdue. From step 4, a 'Mark done' button appears when onComplete is passed.
+
 // The "copy this" component: typed props, text only, a stable key, an empty state.
 import type { Task } from '../types';
 
