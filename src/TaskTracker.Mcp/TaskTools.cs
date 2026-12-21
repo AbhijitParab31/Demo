@@ -1,3 +1,10 @@
+// About this file:
+// The tools Copilot can call through MCP.
+// - [McpServerToolType] marks the class that holds tools; each [McpServerTool] method is one tool.
+// - [Description] text tells Copilot what the tool does and when to use it.
+// - ReadOnly = true tells Copilot the tool changes nothing.
+// - list_tasks reads the running API (start it first); get_today returns this PC's date.
+
 using System.ComponentModel;
 using ModelContextProtocol.Server;
 

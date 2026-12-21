@@ -1,4 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    About this file:
+    The MCP server project: a console app (OutputType Exe).
+    - Microsoft.Extensions.Hosting: start-up, logging and dependency injection.
+    - ModelContextProtocol: the official C# SDK for building MCP servers.
+  -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
   </PropertyGroup>

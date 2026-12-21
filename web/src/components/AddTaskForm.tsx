@@ -1,3 +1,7 @@
+// About this file:
+// The form for adding a task. It checks that both fields are filled before calling onAdd,
+// and shows a message if something is missing or the API refuses the task.
+
 import { useState, type FormEvent } from 'react';
 
 export interface AddTaskFormProps {

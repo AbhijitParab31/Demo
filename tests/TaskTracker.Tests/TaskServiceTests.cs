@@ -1,3 +1,7 @@
+// About this file:
+// Unit tests: they call TaskService directly, with a fixed clock (today = 10 March 2026),
+// so the results don't depend on the day the tests run.
+
 using TaskTracker.Api;
 
 namespace TaskTracker.Tests;

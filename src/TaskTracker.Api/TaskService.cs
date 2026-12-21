@@ -1,3 +1,12 @@
+// About this file:
+// The business rules and the data, kept in memory (no database).
+// - The constructor creates 6 sample tasks with due dates counted from today,
+//   so the demo looks the same on any day.
+// - Today() reads the date from the injected TimeProvider. Tests pass a fixed clock instead.
+// - Methods that read or change the list use a lock, because web requests can arrive together.
+// - IsOverdue holds the overdue rule; ToView adds IsOverdue to every task the API returns.
+// - Added in later steps: GetById (step 3) and Complete (step 4).
+
 namespace TaskTracker.Api;
 
 /// <summary>Keeps the tasks in memory and holds the rules about them. No database needed.</summary>
