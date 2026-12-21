@@ -8,7 +8,61 @@ Each step of the demo is a **branch** (`step-1` to `step-7`). You switch steps w
 
 ---
 
-## 1. One-time setup (about 10 minutes)
+## 1. The story behind the demo (read this first)
+
+### What the app is
+
+The **Task tracker** is a small internal app of the kind every team builds: a **.NET 10 API** with a **React page** in front of it. It does three things:
+
+- lists tasks with a due date and a status (**Open**, **Overdue** or **Done**);
+- adds a new task;
+- shows three numbers at the top: **Total**, **Done** and **Overdue**.
+
+All data is made up and kept in memory, so there is no database, no sign-in and no setup beyond the tools. The API is 4 small files and the page is 5 components, so the audience can follow every line on screen.
+
+### The problem the demo solves
+
+Imagine this message from a user:
+
+> "The tracker says **3 tasks are overdue**, but one of them, *Update onboarding guide*, is **due today**. It isn't late yet."
+
+The user is right. The rule should be *a task is overdue when it is not done and its due date is **before** today*. The code says *on or before* today (`<=` instead of `<`), so every task due today counts as overdue. The page shows **Overdue 3** when it should show **2**.
+
+It is a one-character, off-by-one-day bug: the kind that is common in real code, easy to see on screen, and easy to prove with a test.
+
+### Why one bug runs through the whole demo
+
+Instead of showing Copilot features as separate tricks, every step moves the same story forward. That is how the features are used in real work:
+
+| Stage of real work | Copilot feature | Demo step |
+| --- | --- | --- |
+| See the app and the complaint | (none yet) | 1 |
+| Tell Copilot how the team works | Instructions files, `AGENTS.md` | 2 |
+| Turn repeated requests into team commands | Prompt files | 3 |
+| Hand focused jobs to specialists, with guardrails | Custom agents, hooks | 4 |
+| Check against the live system, not just the code | MCP | 5 |
+| Change existing code safely: spec, test first, then fix | Spec-driven development | 6 |
+| Confirm the fix | (recap) | 7 |
+
+### What to say at the start (about 1 minute)
+
+> "For the next part we'll use one small app: a task tracker with a .NET API and a React page, the same stack you use every day. A user has reported a problem: the tracker counts a task as overdue on the day it's due. We'll use Copilot to understand the app, teach it our rules, reuse team commands, hand work to specialist agents, check the live app through MCP, and finally fix the bug properly from a spec, test first. Each step adds one Copilot feature."
+
+### Five messages the audience should leave with
+
+1. **Write it down once.** Copilot follows the rules in your instructions files, so you stop repeating them in every prompt.
+2. **Reuse, don't retype.** Prompt files and custom agents turn good prompts into team tools that give everyone the same quality.
+3. **Guardrails are built in, not hoped for.** Agents get only the tools they need, and hooks can block actions such as `git push`.
+4. **Give Copilot real context.** MCP connects it to live systems and documentation, not just the code in the editor.
+5. **Prove it with tests.** For changes to existing code, write the spec and a failing test first, then make the smallest fix.
+
+### Safety net
+
+Each branch already contains the **result** of the previous step's live demo. If Copilot does something unexpected on screen, switch to the next branch and show the prepared result.
+
+---
+
+## 2. One-time setup (about 10 minutes)
 
 **You need:** VS Code with GitHub Copilot Chat (signed in), Git, the .NET 10 SDK and Node.js 20 or newer.
 
@@ -20,7 +74,7 @@ Each step of the demo is a **branch** (`step-1` to `step-7`). You switch steps w
 
 > Terminals in this folder open as **Command Prompt**, not PowerShell, because many office PCs block PowerShell scripts.
 
-## 2. The seven steps at a glance
+## 3. The seven steps at a glance
 
 | Branch | What's new | The page shows | .NET tests | React tests |
 | --- | --- | --- | --- | --- |
@@ -34,11 +88,11 @@ Each step of the demo is a **branch** (`step-1` to `step-7`). You switch steps w
 
 Each step already holds the **result** of the previous step's live demo. If a live demo goes wrong, switch to the next step and show the result.
 
-The exact clicks and the expected results for every step are in section 3.
+The exact clicks and the expected results for every step are in section 4.
 
-## 3. Run the demo, step by step
+## 4. Run the demo, step by step
 
-Every step below is complete on its own: **switch**, **restart**, **check**, **test**, then the **Copilot demo**. Do them in order.
+Every step below starts with **why** we do it, **what it produces** and **what to say**, then the exact clicks: **switch**, **restart**, **check**, **test** and the **Copilot demo**. Do them in order.
 
 ### Before step 1 (once per session)
 
@@ -52,6 +106,12 @@ The **Start the web page** terminal stays running for the whole session. You nev
 ---
 
 ### Step 1 · The app with the bug
+
+**Why we do this:** Set the scene. The audience sees a normal app working, and sees the bug with their own eyes before any Copilot feature appears.
+
+**What it produces:** The app running: **Overdue 3**, with "Update onboarding guide" (due today) wrongly marked **Overdue**. 3 .NET and 6 React tests pass, because no test covers this case yet.
+
+**Say to the audience:** "Here's the app, and here's the user's complaint. Is a task due today overdue? Keep that row in mind."
 
 **Switch**
 1. Click the branch name at the **bottom-left** of VS Code.
@@ -80,6 +140,12 @@ The **Start the web page** terminal stays running for the whole session. You nev
 ---
 
 ### Step 2 · Instructions files
+
+**Why we do this:** Copilot doesn't know your team's rules. Writing them down once, in files Copilot reads on every request, stops you repeating them in each prompt and keeps answers consistent across the team.
+
+**What it produces:** Four rule files. Copilot answers with **your** rules (and shows the files under References), picks up the C# rules only for `.cs` files, and builds a new endpoint that follows them.
+
+**Say to the audience:** "Copilot is only as good as the context it gets. These files are that context, written once and used every time."
 
 **Switch**
 1. Click the branch name at the bottom-left.
@@ -128,6 +194,12 @@ The **Start the web page** terminal stays running for the whole session. You nev
 
 ### Step 3 · Prompt files
 
+**Why we do this:** Good prompts get retyped, shortened and forgotten. A prompt file turns a proven multi-step request into a team command that anyone can run with `/name`.
+
+**What it produces:** Two team commands. `/new-endpoint` adds a complete endpoint with tests; `/explain-code` explains a request end to end and usually flags the `<=` as a risk. On the page: nothing new yet (the endpoint from step 2 works at `/api/tasks/3`).
+
+**Say to the audience:** "This is how one person's best prompt becomes everyone's starting point."
+
 **Switch**
 1. Click the branch name at the bottom-left.
 2. Pick **origin/step-3** (first time) or **step-3**.
@@ -158,6 +230,12 @@ The **Start the web page** terminal stays running for the whole session. You nev
 ---
 
 ### Step 4 · Custom agents and a hook
+
+**Why we do this:** Some jobs need a specialist with strict rules and limited tools: a test writer that may not change code, a reviewer that may only read. Hooks go further: they enforce a rule with code instead of asking nicely.
+
+**What it produces:** Two agents and a hook. The test-writer writes tests and **reports the bug without fixing it**; the reviewer returns a findings table and changes nothing. On the page: a **Mark done** button (the result of step 3's `/new-endpoint`).
+
+**Say to the audience:** "An agent is a teammate with a job description. The hook is the guardrail it can't talk its way around."
 
 **Switch**
 1. Click the branch name at the bottom-left.
@@ -199,6 +277,12 @@ The **Start the web page** terminal stays running for the whole session. You nev
 
 ### Step 5 · MCP
 
+**Why we do this:** Copilot normally sees only the code. MCP lets it call tools that reach live systems and documentation, so it can check facts instead of guessing.
+
+**What it produces:** A small MCP server in C# with two read-only tools (`get_today`, `list_tasks`). Copilot reads the **running** app and confirms that "Update onboarding guide" is due today but marked overdue. The tests written by the step 4 agent are now in the repo (12 .NET tests).
+
+**Say to the audience:** "The agent suspected the bug from the code. MCP confirms it from the live system."
+
 **Switch**
 1. Click the branch name at the bottom-left.
 2. Pick **origin/step-5** (first time) or **step-5**.
@@ -234,6 +318,12 @@ The **Start the web page** terminal stays running for the whole session. You nev
 
 ### Step 6 · A spec, then the fix
 
+**Why we do this:** Changing existing code is risky. A short spec records what the code does today, what changes, and what must not change; small tasks then make the change test first, one step at a time.
+
+**What it produces:** A spec and a task list. `/implement-task T1` adds a test that **fails** (proving the bug); `/implement-task T2` changes `<=` to `<` and **all tests pass**. After restarting the API the page shows **Overdue 2**.
+
+**Say to the audience:** "First prove the bug with a failing test, then make the smallest fix, and nothing else changes."
+
 **Switch**
 1. Click the branch name at the bottom-left.
 2. Pick **origin/step-6** (first time) or **step-6**.
@@ -267,6 +357,12 @@ The **Start the web page** terminal stays running for the whole session. You nev
 
 ### Step 7 · The finished app
 
+**Why we do this:** Close the loop: the user's complaint is fixed, and every step played a part.
+
+**What it produces:** The finished app: **Overdue 2**, "Update onboarding guide" is **Open**, 13 .NET and 7 React tests pass.
+
+**Say to the audience:** "Seen on the page, explained by a prompt file, reported by an agent, confirmed through MCP, fixed from a spec. Same tools you can use on Monday."
+
 **Switch**
 1. Click the branch name at the bottom-left.
 2. Pick **origin/step-7** (first time) or **step-7**.
@@ -293,7 +389,7 @@ The **Start the web page** terminal stays running for the whole session. You nev
 Click the bin icon on the **Start the API** and **Start the web page** terminals to stop them. Then switch back to **main** (the finished app, same as step 7).
 
 
-## 4. If something goes wrong
+## 5. If something goes wrong
 
 | What you see | What to do |
 | --- | --- |
@@ -303,7 +399,7 @@ Click the bin icon on the **Start the API** and **Start the web page** terminals
 | *address already in use* for port 5080 | The API is already running in another terminal. Close the old terminal and start again. |
 | NuGet or npm download errors | The PC can't reach nuget.org or the npm registry. Ask IT for the company package feed or proxy settings. |
 | The branch picker doesn't show `origin/step-...` | Click **...** in Source Control, then **Fetch**. Try the picker again. |
-| *Your local changes would be overwritten* when switching | Discard the changes first (section 3, point 1). |
+| *Your local changes would be overwritten* when switching | Discard the changes first (section 4: in any step, **Switch** point 3). |
 | `/new-endpoint` or the custom agents don't appear | Press Ctrl+Shift+P and run **Developer: Reload Window**. |
 | *Run all tests* fails with a "file is being used by another process" error | The `tasks` MCP server is running. Click **Stop** above `tasks` in `.vscode/mcp.json`, run the tests, then start it again. |
 | The `tasks` MCP server won't start | Stop it, run **Terminal > Run Task > Run all tests** to see build errors, then start it again. If it says the API is not running, start the app first. |
