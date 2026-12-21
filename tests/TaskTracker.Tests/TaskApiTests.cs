@@ -1,3 +1,8 @@
+// About this file:
+// API tests: each test sends a real HTTP request to the API running in memory
+// (WebApplicationFactory) and checks one result, such as the status code or the data.
+// IClassFixture shares one in-memory API between the tests in this class.
+
 using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc.Testing;

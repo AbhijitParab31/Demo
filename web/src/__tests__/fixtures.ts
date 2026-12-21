@@ -1,3 +1,6 @@
+// About this file:
+// Sample tasks for the tests, with fixed dates so results never change.
+
 import type { Task } from '../types';
 
 /** Sample tasks for the tests, with fixed dates. */

@@ -1,6 +1,7 @@
 ---
 applyTo: '**/*.cs'
 ---
+<!-- About this file: Instructions for C# only. The applyTo pattern above means Copilot uses them only when it works with .cs files. -->
 # C# rules
 - Business rules live in `TaskService`. Endpoints only turn an HTTP call into a service call.
 - Endpoints return `TypedResults`, for example `Results<Ok<TaskView>, NotFound>`.
